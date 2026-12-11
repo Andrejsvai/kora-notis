@@ -63,6 +63,10 @@ class LibraryRepository(
         return persistSong(title.ifBlank { "Skenējums" }, "scan", pages)
     }
 
+    suspend fun importProcessedPages(pages: List<ImportedPage>, title: String): Long {
+        return persistSong(title.ifBlank { "Skenējums" }, "scan", pages)
+    }
+
     suspend fun replacePageImage(pageId: Long, songId: Long, page: ImportedPage) {
         val existing = pageDao.getPages(songId).firstOrNull { it.id == pageId } ?: return
         runCatching { storage.fileFromUriString(existing.uri).delete() }

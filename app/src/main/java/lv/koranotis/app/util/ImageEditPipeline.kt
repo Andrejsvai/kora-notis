@@ -11,8 +11,8 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Lightweight on-device photo edit pipeline for score readability.
- * Document B&W uses contrast stretch + threshold (OpenCV-quality upgrade path documented in README).
+ * Photo edit helpers for score readability.
+ * Document B&W prefers OpenCV adaptive Gaussian threshold; ColorMatrix global threshold is fallback.
  */
 object ImageEditPipeline {
 
@@ -53,6 +53,7 @@ object ImageEditPipeline {
         return out
     }
 
+    /** Legacy global threshold — kept as OpenCV-unavailable fallback. */
     fun documentBlackAndWhite(src: Bitmap, threshold: Int = 140): Bitmap {
         val gray = adjustBrightnessContrast(src, brightness = 12f, contrast = 1.35f)
         val w = gray.width
@@ -90,6 +91,10 @@ object ImageEditPipeline {
             working = Bitmap.createBitmap(src, l, t, w, h)
         }
         val adjusted = adjustBrightnessContrast(working, brightness, contrast)
-        return if (documentBw) documentBlackAndWhite(adjusted) else adjusted
+        return if (documentBw) {
+            OpenCvDocumentPipeline.adaptiveDocumentBw(adjusted)
+        } else {
+            adjusted
+        }
     }
 }

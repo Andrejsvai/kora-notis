@@ -8,6 +8,8 @@ object Routes {
     const val VIEWER = "viewer/{songId}?startPage={startPage}"
     const val EDIT = "edit/{songId}/{pageId}"
     const val SCAN = "scan"
+    const val SCAN_CAMERA = "scan/camera"
+    const val SCAN_CORNERS = "scan/corners"
 
     fun concertDetail(programId: Long) = "concert/$programId"
     fun viewer(songId: Long, startPage: Int = 0) = "viewer/$songId?startPage=$startPage"

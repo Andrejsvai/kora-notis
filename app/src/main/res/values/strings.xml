@@ -22,6 +22,16 @@
     <string name="crop">Apgriezt</string>
     <string name="scan_start">Sākt skenēšanu</string>
     <string name="scan_unavailable">Skenēšana nav pieejama šajā ierīcē. Izmanto importu.</string>
+    <string name="scan_hub_blurb">CameraX + OpenCV: reāllaika malas, manuāli stūri un adaptīvais M/B. ML Kit — ātrais GMS ceļš.</string>
+    <string name="scan_camera_opencv">Kameras skenēšana (OpenCV)</string>
+    <string name="scan_mlkit">ML Kit Document Scanner</string>
+    <string name="scan_camera">Kameras skeneris</string>
+    <string name="scan_capture">Uzņemt</string>
+    <string name="scan_overlay_hint">Turi notis rāmī — malas tiek noteiktas automātiski</string>
+    <string name="scan_corners">Stūru korekcija</string>
+    <string name="scan_corners_hint">Velc stūrus, lai izlabotu perspektīvu, tad saglabā.</string>
+    <string name="scan_preview_warp">Priekšskatīt</string>
+    <string name="camera_permission_needed">Nepieciešama kameras atļauja skenēšanai.</string>
     <string name="all_songs">Visas dziesmas</string>
     <string name="uncategorized">Bez kategorijas</string>
     <string name="song_title_hint">Dziesmas nosaukums</string>

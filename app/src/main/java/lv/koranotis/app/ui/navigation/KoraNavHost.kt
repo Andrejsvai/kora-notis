@@ -33,6 +33,8 @@ import lv.koranotis.app.ui.library.CategoriesScreen
 import lv.koranotis.app.ui.library.CategoriesViewModel
 import lv.koranotis.app.ui.library.LibraryScreen
 import lv.koranotis.app.ui.library.LibraryViewModel
+import lv.koranotis.app.ui.scan.CameraScanScreen
+import lv.koranotis.app.ui.scan.CornerEditScreen
 import lv.koranotis.app.ui.scan.ScanScreen
 import lv.koranotis.app.ui.viewer.ScoreViewerScreen
 import lv.koranotis.app.ui.viewer.ViewerViewModel
@@ -151,6 +153,27 @@ fun KoraNavHost() {
                 ScanScreen(
                     onBack = { navController.popBackStack() },
                     onImported = { songId ->
+                        navController.navigate(Routes.viewer(songId)) {
+                            popUpTo(Routes.LIBRARY)
+                        }
+                    },
+                    onOpenCameraScan = { navController.navigate(Routes.SCAN_CAMERA) },
+                )
+            }
+            composable(Routes.SCAN_CAMERA) {
+                CameraScanScreen(
+                    onBack = { navController.popBackStack() },
+                    onCaptured = {
+                        navController.navigate(Routes.SCAN_CORNERS) {
+                            popUpTo(Routes.SCAN)
+                        }
+                    },
+                )
+            }
+            composable(Routes.SCAN_CORNERS) {
+                CornerEditScreen(
+                    onBack = { navController.popBackStack() },
+                    onSaved = { songId ->
                         navController.navigate(Routes.viewer(songId)) {
                             popUpTo(Routes.LIBRARY)
                         }

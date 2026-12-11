@@ -46,6 +46,10 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+        jniLibs {
+            // OpenCV ships multi-ABI .so; keep packaged for CameraX scan path.
+            pickFirsts += listOf("**/libc++_shared.so")
+        }
     }
 }
 
@@ -82,8 +86,12 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
 
-    // Primary scan path: ML Kit Document Scanner (GmsDocumentScanning)
+    // Primary GMS scan path + OpenCV for custom CameraX overlay / adaptive B&W / warp
     implementation(libs.mlkit.document.scanner)
+    implementation(libs.opencv)
+
+    // Guava ListenableFuture used by CameraX ProcessCameraProvider
+    implementation("com.google.guava:guava:33.3.1-android")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
