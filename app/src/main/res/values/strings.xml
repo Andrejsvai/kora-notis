@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kora Notis</string>
+    <string name="nav_library">Bibliotēka</string>
+    <string name="nav_categories">Kategorijas</string>
+    <string name="nav_concerts">Koncerti</string>
+    <string name="nav_scan">Skenēt</string>
+    <string name="import_score">Importēt</string>
+    <string name="add_category">Jauna kategorija</string>
+    <string name="add_concert">Jauna programma</string>
+    <string name="empty_library">Vēl nav nošu. Importē PDF vai attēlu, vai skenē lapu.</string>
+    <string name="empty_categories">Nav kategoriju. Izveido pirmo.</string>
+    <string name="empty_concerts">Nav koncertprogrammu.</string>
+    <string name="edit_photo">Rediģēt foto</string>
+    <string name="save">Saglabāt</string>
+    <string name="cancel">Atcelt</string>
+    <string name="delete">Dzēst</string>
+    <string name="rotate">Rotēt</string>
+    <string name="contrast">Kontrasts</string>
+    <string name="brightness">Spilgtums</string>
+    <string name="document_bw">Dokumenta M/B</string>
+    <string name="crop">Apgriezt</string>
+    <string name="scan_start">Sākt skenēšanu</string>
+    <string name="scan_unavailable">Skenēšana nav pieejama šajā ierīcē. Izmanto importu.</string>
+    <string name="all_songs">Visas dziesmas</string>
+    <string name="uncategorized">Bez kategorijas</string>
+    <string name="song_title_hint">Dziesmas nosaukums</string>
+    <string name="category_name_hint">Kategorijas nosaukums</string>
+    <string name="concert_name_hint">Programmas nosaukums</string>
+    <string name="add_to_program">Pievienot programmai</string>
+    <string name="open_viewer">Atvērt notis</string>
+    <string name="page_indicator">Lapa %1$d / %2$d</string>
+</resources>
